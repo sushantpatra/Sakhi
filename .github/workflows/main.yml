@@ -19,11 +19,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Gradle & Build APK
+      - name: Accept Android Licenses & Build APK
         run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip
           unzip -q gradle-8.5-bin.zip
           ./gradle-8.5/bin/gradle assembleDebug
@@ -33,4 +31,3 @@ jobs:
         with:
           name: Sakhi-24x7-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
